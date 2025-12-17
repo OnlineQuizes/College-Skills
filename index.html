@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك أسئلة مادة المهارات الجامعية</title>
+    <style>
+    :root {
+        --bg-color: #f8fafc;
+        --text-color: #161b24;
+        --primary-color: #2a676f;
+        --secondary-color: #3a8893;
+        --card-bg: rgba(255, 255, 255, 0.95);
+        --border-color: rgba(224, 224, 224, 0.7);
+        --option-bg: #f8fafc;
+        --option-hover-bg: #e2e8f0;
+        --quiz-header-bg: linear-gradient(135deg, #2a676f 0%, #3a8893 100%);
+        --correct-bg: #e8f5e9;
+        --correct-border: #43a047;
+        --incorrect-bg: #ffebee;
+        --incorrect-border: #e53935;
+        --gradient-color: rgba(42, 103, 111, 0.03);
+        --background-pattern: url("data:image/svg+xml,%3Csvg width='52' height='26' viewBox='0 0 52 26' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%232a676f' fill-opacity='0.05'%3E%3Cpath d='M10 10c0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6h2c0 2.21 1.79 4 4 4 3.314 0 6 2.686 6 6 0 2.21 1.79 4 4 4v2c-3.314 0-6-2.686-6-6 0-2.21-1.79-4-4-4-3.314 0-6-2.686-6-6zm25.464-1.95l8.486 8.486-1.414 1.414-8.486-8.486 1.414-1.414z' /%3E%3C/g%3E%3C/svg%3E");
+        --slide-bg: #ffffff;
+        --slide-header: #2a676f;
+        --slide-border: #d1d5db;
+        --grammar-bg: #f1f5f9;
+        --grammar-border: #cbd5e1;
+        --glass-bg: rgba(42, 103, 111, 0.1);
+        --glass-border: rgba(42, 103, 111, 0.2);
+        --glass-shadow: 0 4px 20px rgba(42, 103, 111, 0.15);
+        --button-primary-bg: linear-gradient(135deg, #2a676f, #3a8893);
+        --button-secondary-bg: linear-gradient(135deg, #a98a50, #c5a66a);
+        --highlight-bg: #fff3cd;
+        --highlight-text: #856404;
+        --highlight-border: #ffeeba;
+        /* Explanation Gold Theme */
+        --expl-bg: #fffde7;
+        --expl-border: #fbc02d;
+        --expl-text: #5d4037;
+        --section1-bg: linear-gradient(135deg, #4a6572 0%, #344955 100%);
+        --section2-bg: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+    }
+
+    [data-theme="dark"] {
+        --bg-color: #1a202c;
+        --text-color: #e2e8f0;
+        --primary-color: #38b2ac;
+        --secondary-color: #2a676f;
+        --card-bg: rgba(26, 32, 44, 0.95);
+        --border-color: rgba(74, 85, 104, 0.7);
+        --option-bg: rgba(45, 55, 72, 0.5);
+        --option-hover-bg: rgba(66, 153, 225, 0.1);
+        --quiz-header-bg: linear-gradient(135deg, #2a676f 0%, #3a8893 100%);
+        --correct-bg: rgba(72, 187, 120, 0.1);
+        --correct-border: #48bb78;
+        --incorrect-bg: rgba(245, 101, 101, 0.1);
+        --incorrect-border: #f56565;
+        --gradient-color: transparent;
+        --background-pattern: none;
+        --slide-bg: #2d3748;
+        --slide-header: #38b2ac;
+        --slide-border: #4a5568;
+        --grammar-bg: #4a5568;
+        --grammar-border: #718096;
+        --glass-bg: rgba(56, 178, 172, 0.1);
+        --glass-border: rgba(56, 178, 172, 0.2);
+        --glass-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        --button-primary-bg: linear-gradient(135deg, #38b2ac, #2a676f);
+        --button-secondary-bg: linear-gradient(135deg, #f6ad55, #ed8936);
+        --highlight-bg: rgba(245, 158, 11, 0.2);
+        --highlight-text: #fef3c7;
+        --highlight-border: rgba(245, 158, 11, 0.4);
+        /* Explanation Gold Theme Dark */
+        --expl-bg: rgba(251, 192, 45, 0.15);
+        --expl-border: #fdd835;
+        --expl-text: #fff9c4;
+        --section1-bg: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+        --section2-bg: linear-gradient(135deg, #ed8936 0%, #c05621 100%);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Tajawal', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&display=swap');
+
+    body {
+        background-color: var(--bg-color);
+        background-image: 
+            linear-gradient(to right, var(--gradient-color) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--gradient-color) 1px, transparent 1px),
+            var(--background-pattern);
+        background-size: 
+            40px 40px,
+            40px 40px,
+            52px 26px;
+        color: var(--text-color);
+        transition: background-color 0.3s ease, color 0.3s ease;
+        line-height: 1.6;
+        min-height: 100vh;
+        direction: rtl;
+    }
+
+    .quiz-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background: var(--card-bg);
+        border-radius: 20px;
+        box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(10px);
+        position: relative;
+        overflow: hidden;
+    }
+
+
+
+    .quiz-container::before {
+        content: '📚🧠🎓';
+        position: absolute;
+        top: -50px;
+        left: -50px;
+        font-size: 120px;
+        opacity: 0.05;
+        transform: rotate(-15deg);
+        z-index: 0;
+    }
+
+    .quiz-header {
+        text-align: center;
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: white;
+        padding: 1.5rem;
+        background: var(--quiz-header-bg);
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(42, 103, 111, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .quiz-header::after {
+        content: '🏛️';
+        position: absolute;
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        opacity: 0.15;
+        font-size: 3rem;
+    }
+
+    .quiz-subtitle {
+        text-align: center;
+        font-size: 1.2rem;
+        color: var(--text-color);
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        background: var(--glass-bg);
+        border-radius: 10px;
+        border-right: 5px solid var(--primary-color);
+        border-left: none;
+    }
+
+    .controls {
+        text-align: center;
+        margin-bottom: 2rem;
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 1.5rem;
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--glass-shadow);
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.9rem 1.8rem;
+        background: var(--button-primary-bg);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        gap: 8px;
+        box-shadow: 0 4px 12px rgba(42, 103, 111, 0.2);
+        position: relative;
+        overflow: hidden;
+        min-width: 160px;
+    }
+
+    .btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: 0.5s;
+    }
+
+    .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(42, 103, 111, 0.3);
+    }
+
+    .btn:hover::before {
+        right: 100%;
+    }
+
+    .btn-secondary {
+        background: var(--button-secondary-bg);
+    }
+
+    .btn-icon {
+        font-size: 1.1rem;
+    }
+
+    /* Section Headers */
+    .section-header {
+        text-align: center;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 3rem 0 1.5rem 0;
+        color: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .section-header::after {
+        content: '📋';
+        position: absolute;
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        opacity: 0.15;
+        font-size: 2.5rem;
+    }
+
+    .section-1 {
+        background: var(--section1-bg);
+    }
+
+    .section-2 {
+        background: var(--section2-bg);
+    }
+
+    .section-2::after {
+        content: '🔥';
+    }
+
+    /* Explanation Gold Styles */
+    .explanation-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        margin-top: 8px;
+        animation: fadeIn 0.3s ease;
+    }
+
+    .btn-explanation {
+        background: var(--glass-bg);
+        border: 1px solid var(--primary-color);
+        color: var(--primary-color);
+        padding: 6px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    
+    [data-theme="dark"] .btn-explanation {
+        border-color: var(--primary-color);
+        color: var(--primary-color);
+        background: rgba(56, 178, 172, 0.1);
+    }
+    
+    [data-theme="dark"] .btn-explanation:hover {
+        background: var(--primary-color);
+        color: #1a202c;
+    }
+
+    .explanation-content {
+        background: var(--expl-bg);
+        border-right: 4px solid var(--expl-border);
+        border-left: none;
+        color: var(--expl-text);
+        border-radius: 8px;
+        padding: 15px;
+        width: 100%;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        position: relative;
+        text-align: right;
+    }
+    
+    .explanation-content::before {
+        content: '💡';
+        margin-left: 8px;
+        margin-right: 0;
+    }
+
+    /* "Show Correct Choice" Button Styles */
+    .btn-show-correct {
+        background: transparent;
+        border: 1px solid var(--incorrect-border);
+        color: var(--incorrect-border);
+        padding: 6px 14px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-right: 10px;
+        transition: all 0.2s ease;
+        display: inline-block;
+    }
+
+    .btn-show-correct:hover {
+        background: var(--incorrect-bg);
+        transform: translateY(-1px);
+    }
+
+    [data-theme="dark"] .btn-show-correct {
+        border-color: #f56565;
+        color: #f56565;
+    }
+    [data-theme="dark"] .btn-show-correct:hover {
+        background: rgba(245, 101, 101, 0.15);
+    }
+
+    /* Smart Dictionary Tooltip */
+    .word-tooltip {
+        position: relative;
+        cursor: help;
+        border-bottom: 2px dotted var(--primary-color);
+        transition: all 0.2s;
+    }
+
+    .word-tooltip:hover {
+        background-color: rgba(255, 235, 59, 0.3);
+        color: var(--primary-color);
+    }
+
+    .word-tooltip:hover::after {
+        content: attr(data-meaning);
+        position: absolute;
+        bottom: 130%;
+        right: 50%;
+        transform: translateX(50%);
+        background: #333;
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        white-space: nowrap;
+        z-index: 100;
+        opacity: 0;
+        animation: tooltipPop 0.3s forwards;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        font-family: 'Tajawal', sans-serif;
+    }
+    
+    .word-tooltip:hover::before {
+        content: '';
+        position: absolute;
+        bottom: 110%;
+        right: 50%;
+        transform: translateX(50%);
+        border: 6px solid transparent;
+        border-top-color: #333;
+        opacity: 0;
+        animation: tooltipPop 0.3s forwards;
+    }
+
+    @keyframes tooltipPop {
+        to {
+            opacity: 1;
+            transform: translateX(50%) translateY(5px);
+        }
+    }
+
+    /* Question Styles */
+    .question {
+        margin-bottom: 2rem;
+        padding: 1.8rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 15px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: visible;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        text-align: right;
+    }
+
+    .question:hover {
+        transform: translateX(-5px);
+        border-color: var(--primary-color);
+        box-shadow: -6px 6px 20px rgba(42, 103, 111, 0.1);
+    }
+
+    .question h3 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+        position: relative;
+        padding-right: 10px;
+        border-right: 4px solid var(--primary-color);
+        border-left: none;
+    }
+
+    /* FIXED: Radio button on the far right */
+    .options label {
+    display: flex;
+    align-items: center;
+    padding: 1.1rem;
+    margin: 0.8rem 0;
+    background: var(--option-bg);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    text-align: right;
+    /* التعديل هنا: نستخدم الترتيب الافتراضي للـ Flex */
+    justify-content: flex-start; 
+    flex-direction: row;
+}
+
+    .options label:hover {
+        background: var(--option-hover-bg);
+        transform: translateX(-5px);
+        box-shadow: -4px 4px 12px rgba(42, 103, 111, 0.1);
+        border-color: var(--primary-color);
+    }
+
+    /* Radio button on the far right */
+    .options input[type="radio"] {
+    order: 1; /* ليكون أول عنصر جهة اليمين */
+    margin-left: 12px; /* مسافة بين الدائرة والنص */
+    margin-right: 0;
+    transform: scale(1.3);
+    accent-color: var(--primary-color);
+    cursor: pointer;
+}
+
+    /* Text on the left */
+    .options label span {
+    order: 2; /* ليكون النص بعد الدائرة */
+    flex-grow: 1;
+    text-align: right;
+}
+
+    .answer-box {
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+        padding: 1.2rem;
+        border-radius: 12px;
+        display: none;
+        animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        font-weight: 500;
+        letter-spacing: 0.3px;
+        position: relative;
+        z-index: 2;
+        border-right: 5px solid;
+        border-left: none;
+        white-space: normal;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        text-align: right;
+    }
+
+    .correct {
+        background: var(--correct-bg);
+        border-color: var(--correct-border);
+        color: var(--text-color);
+    }
+
+    .correct::before {
+        margin-left: 10px;
+        margin-right: 0;
+    }
+
+    .incorrect {
+        background: var(--incorrect-bg);
+        border-color: var(--incorrect-border);
+        color: var(--text-color);
+    }
+
+    .incorrect::before {
+        margin-left: 10px;
+        margin-right: 0;
+    }
+
+    /* Quiz Progress */
+    .quiz-progress {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding: 1rem;
+        background: var(--glass-bg);
+        border-radius: 10px;
+        border: 1px solid var(--glass-border);
+        text-align: right;
+    }
+
+    .progress-bar {
+        flex-grow: 1;
+        height: 10px;
+        background: var(--border-color);
+        border-radius: 5px;
+        margin: 0 1rem;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: var(--primary-color);
+        border-radius: 5px;
+        transition: width 0.3s ease;
+    }
+
+    .progress-text {
+        font-weight: 600;
+        color: var(--primary-color);
+        white-space: nowrap;
+    }
+
+    /* Footer */
+    .footer-note {
+        text-align: center;
+        margin: 3rem 0 1rem;
+        padding: 1.5rem;
+        color: var(--primary-color);
+        font-size: 1.1rem;
+        border-top: 2px solid rgba(42, 103, 111, 0.2);
+        opacity: 0.9;
+        font-weight: 600;
+        background: var(--glass-bg);
+        border-radius: 15px;
+        backdrop-filter: blur(5px);
+    }
+
+    [data-theme="dark"] .footer-note {
+        color: var(--secondary-color);
+        border-color: rgba(169, 138, 80, 0.3);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateX(-20px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Hidden Class */
+    .hidden {
+        display: none;
+    }
+
+    /* Question Counter - UPDATED: removed section */
+    .question-number {
+        display: inline-block;
+        background-color: var(--primary-color);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        margin-left: 10px;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .quiz-container {
+            margin: 1rem;
+            padding: 1.5rem;
+        }
+        
+        .quiz-header {
+            font-size: 1.7rem;
+            padding: 1.2rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .question::before {
+            display: none;
+        }
+        
+        .controls {
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 1rem;
+        }
+        
+        .btn {
+            width: auto;
+            flex: 1 1 calc(50% - 10px);
+            margin: 0;
+            min-width: 120px;
+            padding: 0.8rem;
+            font-size: 0.9rem;
+        }
+        
+        .section-header {
+            font-size: 1.4rem;
+            padding: 1.2rem;
+        }
+        
+        .question h3 {
+            font-size: 1.1rem;
+        }
+        
+        /* Adjust radio button for mobile */
+        .options label {
+            padding: 0.8rem;
+        }
+        
+        .options input[type="radio"] {
+            transform: scale(1.2);
+            margin-left: 0.5rem;
+	      
+        }
+    }
+
+    @media (max-width: 480px) {
+        .quiz-header {
+            font-size: 1.4rem;
+            padding: 1rem;
+        }
+
+	
+        
+        .quiz-subtitle {
+            font-size: 1rem;
+        }
+        
+        .section-header {
+            font-size: 1.2rem;
+            padding: 1rem;
+        }
+        
+        .question {
+            padding: 1.2rem;
+        }
+        
+        .question h3 {
+            font-size: 1rem;
+        }
+        
+        .options label {
+            padding: 0.8rem;
+            font-size: 0.9rem;
+        }
+        
+        .options input[type="radio"] {
+            transform: scale(1.1);
+            margin-left: 0.3rem;
+        }
+    }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <div class="quiz-header">
+            بنك أسئلة مادة المهارات الجامعية
+        </div>
+        
+        <div class="quiz-subtitle">
+            <strong></strong><strong>المادة:</strong> المهارات الجامعية | <strong>عدد الأسئلة:</strong> 134 سؤال
+        </div>
+        
+        <div class="quiz-progress">
+            <div class="progress-text">التقدم:</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="quiz-progress" style="width: 0%"></div>
+            </div>
+            <div class="progress-text"><span id="answered-count">0</span>/134 تمت الإجابة</div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn" onclick="resetQuiz()">
+                <span class="btn-icon">🔄</span> إعادة الاختبار
+            </button>
+            <button class="btn" onclick="showAllAnswers()">
+                <span class="btn-icon">👁️</span> إظهار جميع الإجابات
+            </button>
+            <button class="btn" onclick="hideAllAnswers()">
+                <span class="btn-icon">🙈</span> إخفاء جميع الإجابات
+            </button>
+            <button class="btn btn-secondary" id="themeToggle" onclick="toggleTheme()">
+                <span class="btn-icon">🌙</span> الوضع الليلي
+            </button>
+        </div>
+
+        <!-- Questions Section -->
+        <div id="questions-section">
+            <!-- Section 1 -->
+            <div class="section-header section-1">
+                القسم الأول: تجميعات بنك الاسئلة (1-67)
+            </div>
+
+            <!-- Questions will be inserted here by JavaScript -->
+            <div id="questions-container"></div>
+        </div>
+
+        <div class="footer-note">
+            دعواتكم للمساعد  والعاملين على الموقع بالتوفيق والسداد والزوجة الصالحة
+        </div>
+    </div>
+
+    <script>
+        // Questions data from final.html (134 questions)
+        const questionsData = [
+            // Section 1: تجميعات بنك الاسئلة (1-67)
+            { t: "من مزايا التعلم الذاتي تطوير مهارات جديدة.", o: ["صح", "خطأ"], a: 0, reason: "لأن التعلم الذاتي يحفز الفرد على اكتساب مهارات تتناسب مع اهتماماته وسوق العمل." },
+            { t: "يعتبر الوصف المذكور (تحليل نقاط القوة والضعف) هو تقنية العصف الذهني.", o: ["صح", "خطأ"], a: 1, reason: "لأن تحليل نقاط القوة والضعف والفرص والتهديدات يسمى تحليل SWOT، أما العصف الذهني فهو لتوليد الأفكار." }, 
+            { t: "الخاصية الأهم للمتعلم الذاتي هي الاعتماد الكامل على المقررات الرسمية فقط.", o: ["صح", "خطأ"], a: 1, reason: "المتعلم الذاتي يعتمد على تنوع المصادر والبحث المستقل ولا يكتفي بالمقرر الرسمي." }, 
+            { t: "خصائص الطالب الناقد تشمل الاستقلالية والتمييز بين الحجج.", o: ["صح", "خطأ"], a: 0, reason: "صحيح، الطالب الناقد لا يقبل المعلومات كمسلمات بل يمحصها." },
+            { t: "القدرة على الربط بين أشياء غير مترابطة من خصائص التفكير الإبداعي.", o: ["صح", "خطأ"], a: 0, reason: "صحيح، الإبداع هو رؤية علاقات جديدة بين أشياء تبدو منفصلة." },
+            { t: "في قبعات التفكير الست: القبعة الصفراء ترمز للتفاؤل والإيجابيات.", o: ["صح", "خطأ"], a: 0, reason: "صحيح، بينما السوداء للسلبيات والحمراء للمشاعر." },
+            { t: "يعتبر ضعف الثقة في النفس من معوقات التفكير الإبداعي.", o: ["صح", "خطأ"], a: 0, reason: "الخوف من الخطأ وعدم الثقة يقتل الأفكار الإبداعية." },
+            { t: "تعد مهارة تحليل وتفسير المعلومات خطوة أساسية في التفكير الناقد.", o: ["صح", "خطأ"], a: 0, reason: "التفكير الناقد يقوم على تفكيك المعلومات وفهم دلالاتها." },
+            { t: "يعتبر دمج وتحسين الأفكار من قواعد جلسات العصف الذهني.", o: ["صح", "خطأ"], a: 0, reason: "نعم، البناء على أفكار الآخرين وتطويرها (Hitchhiking) من مبادئ العصف الذهني." },
+            { t: "التقويم والمراجعة الذاتية تعتبر من استراتيجيات التعلم الذاتي الأساسية.", o: ["صح", "خطأ"], a: 0, reason: "يجب على المتعلم تقييم تقدمه بنفسه لضمان تحقيق الأهداف." },
+            { t: "التعلم الذاتي هو عملية يقوم فيها الفرد بتعليم نفسه بنفسه.", o: ["صح", "خطأ"], a: 0, reason: "هذا هو التعريف الأساسي للتعلم الذاتي." },
+            { t: "قلة الحافز تعتبر من تحديات التعلم المستمر ويمكن التغلب عليها بوضع أهداف واضحة.", o: ["صح", "خطأ"], a: 0, reason: "تجديد الأهداف يحافظ على استمرارية الحافز." },
+            { t: "الواقع الافتراضي (VR) ينقلك لبيئة مختلفة كلياً، بينما الواقع المعزز (AR) يضيف عناصر للواقع الحقيقي.", o: ["صح", "خطأ"], a: 0, reason: "صحيح، مثل نظارات VR للألعاب (عزل كامل) وفلاتر سناب شات (واقع معزز)." },
+            { t: "تعتبر القراءة المكثفة من استراتيجيات (ما قبل القراءة).", o: ["صح", "خطأ"], a: 1, reason: "القراءة المكثفة تتم في مرحلة القراءة المتعمقة (أثناء القراءة)، أما ما قبل القراءة فهي للتصفح السريع." },
+            { t: "يساهم التعلم الذاتي في زيادة الثقافة العامة للفرد.", o: ["صح", "خطأ"], a: 0, reason: "لأنه يوسع مدارك الفرد خارج نطاق التخصص الدراسي." },
+            { t: "تعتبر استراتيجية حل المشكلات طريقة فعّالة لتنمية مهارات التفكير.", o: ["صح", "خطأ"], a: 0, reason: "لأنها تتطلب استخدام مهارات عليا مثل التحليل والتقييم واقتراح الحلول." },
+            { t: "يساعد التعلم المستمر في تحقيق الأهداف المهنية وتطوير المسار الوظيفي.", o: ["صح", "خطأ"], a: 0, reason: "لأنه يواكب تغيرات سوق العمل المتسارعة." },
+            { t: "تهدف القراءة المكثفة إلى جمع الفكرة العامة من النص دون التعمق في التفاصيل.", o: ["صح", "خطأ"], a: 1, reason: "العكس صحيح، القراءة المكثفة تهدف للفهم العميق والتفاصيل الدقيقة." },
+            { t: "تركز استراتيجية PSQ5R على التفاعل الذهني مع النص قبل وأثناء وبعد القراءة.", o: ["صح", "خطأ"], a: 0, reason: "إنها استراتيجية شاملة تغطي جميع مراحل القراءة." },
+            { t: "تساعد الخرائط الذهنية على إعادة تنظيم الأفكار المقروءة بصرياً.", o: ["صح", "خطأ"], a: 0, reason: "تحول النصوص إلى رسومات وعلاقات بصرية تسهل الحفظ." },
+            { t: "لا توجد حاجة للتهيئة قبل قراءة نصوص جامعية معقدة.", o: ["صح", "خطأ"], a: 1, reason: "النصوص المعقدة تتطلب تهيئة وتصفح أولي لفهم بنيتها وتسهيل استيعابها." },
+            { t: "يجب أن يكون التلخيص الجيد شاملاً، موجزاً، مترابطاً، ويعبر عن فهمك للنص.", o: ["صح", "خطأ"], a: 0, reason: "هذه هي شروط التلخيص الناجح." },
+            { t: "يجب أن تكون الافتتاحية في العرض مباشرة ومليئة بالتفاصيل العلمية من البداية.", o: ["صح", "خطأ"], a: 1, reason: "الافتتاحية يجب أن تكون جذابة ومشوقة وليست مليئة بالتفاصيل المعقدة فوراً." },
+            { t: "من المهم أن يعرف مقدم العرض نوع الجمهور قبل الإعداد للمحتوى.", o: ["صح", "خطأ"], a: 0, reason: "لكي يختار الأسلوب والمستوى اللغوي المناسب لهم." },
+            { t: "أحد عوامل فشل العرض هو استخدام المعينات البصرية بكثرة دون هدف واضح.", o: ["صح", "خطأ"], a: 0, reason: "الإفراط غير المبرر يشتت الانتباه بدلاً من أن يساعد." },
+            { t: "لا يحتاج العرض الجيد إلى تخطيط مسبق طالما المحتوى واضح.", o: ["صح", "خطأ"], a: 1, reason: "التخطيط المسبق ضروري لتسلسل الأفكار وإدارة الوقت حتى لو كان المحتوى قوياً." },
+            { t: "يتطلب التعلم الذاتي الاعتماد الكامل على المعلم دون وجود تخطيط شخصي.", o: ["صح", "خطأ"], a: 1, reason: "التعلم الذاتي يقوم أساساً على مسؤولية المتعلم في التخطيط والتنفيذ." },
+            { t: "يعد الدافع الذاتي من الخصائص الأساسية للمتعلمين ذاتياً.", o: ["صح", "خطأ"], a: 0, reason: "لأن المتعلم هو من يحفز نفسه للاستمرار دون رقابة خارجية." },
+            { t: "يمنع التعلم الذاتي التواصل مع الآخرين ويعزز العزلة.", o: ["صح", "خطأ"], a: 1, reason: "التعلم الذاتي يشجع على بناء شبكات تعلم والتواصل مع الخبراء والزملاء." },
+            { t: "من مزايا التعلم المستمر أنه يمكن الأفراد من التكيف مع تغييرات سوق العمل.", o: ["صح", "خطأ"], a: 0, reason: "تحديث المهارات يضمن البقاء والمنافسة في السوق." },
+            { t: "لا يوجد علاقة بين الذكاء الاصطناعي والتعلم الذاتي.", o: ["صح", "خطأ"], a: 1, reason: "الذكاء الاصطناعي يوفر أدوات ومصادر هائلة تدعم المتعلم الذاتي." },
+            { t: "أحد تحديات التعلم الذاتي هو نقص التوجيه وعدم وجود تغذية راجعة.", o: ["صح", "خطأ"], a: 0, reason: "غياب المعلم المباشر قد يجعل المتعلم يتخبط أحياناً." },
+            { t: "لا يحتاج التعلم الذاتي إلى أي مهارات تخطيط أو تنظيم.", o: ["صح", "خطأ"], a: 1, reason: "على العكس، يتطلب مهارات عالية في إدارة الوقت وتنظيم المهام." },
+            { t: "لا يمكن ممارسة التعلم المستمر إلا من خلال التعليم الرسمي.", o: ["صح", "خطأ"], a: 1, reason: "التعلم المستمر يحدث في كل مكان (دورات، قراءة، عمل، تجارب حياة)." },
+            { t: "تُستخدم تقنية بومودورو لتنظيم الوقت وتقسيم المهام.", o: ["صح", "خطأ"], a: 0, reason: "تعتمد على تقسيم العمل لفترات تركيز وفترات راحة." },
+            { t: "استراتيجيات التواصل الفعال: ركز على ما تعرف، ركز على القضية وليس على الشخص.", o: ["صح", "خطأ"], a: 0, reason: "فصل الأشخاص عن المشكلة أساس الحل والتفاهم." },
+            { t: "يطابق النشاط الاسترجاع (Active Recall) الوارد في الوصف الخطوات تماماً.", o: ["صح", "خطأ"], a: 0, reason: "نعم، هو محاولة تذكر المعلومة دون النظر للمصدر." },
+            { t: "سعت جامعة أم القرى لتحسين مخرجات التعليم وأطلقت جائزة للتميز.", o: ["صح", "خطأ"], a: 0, reason: "ضمن جهودها لرفع الجودة الأكاديمية." },
+            { t: "تقنية بومودورو هي استذكار عشر دقائق + خمس دقائق راحة.", o: ["صح", "خطأ"], a: 1, reason: "المعيار الشائع هو 25 دقيقة عمل + 5 دقائق راحة." },
+            { t: "رسالة معهد الإبداع: صناعة مجتمع معرفي اقتصادي متصدر من خلال التعليم والابتكار.", o: ["صح", "خطأ"], a: 0, reason: "هذه هي الرؤية والرسالة المعلنة للمعهد." },
+            { t: "من طرق بناء العلاقات الأكاديمية: الأدب والاحترام، حضور المحاضرات، تسليم المهام.", o: ["صح", "خطأ"], a: 0, reason: "هذه السلوكيات تعكس الالتزام وتبني ثقة مع المدرسين." },
+            { t: "من أدوار جامعة أم القرى: مناهج متطورة، أنشطة، تعزيز التعاون.", o: ["صح", "خطأ"], a: 0, reason: "لتوفير بيئة تعليمية جاذبة وشاملة." },
+            { t: "خطوات التخطيط الفعال للدراسة تشمل تحديد الهدف وتحليل الوقت والمتابعة.", o: ["صح", "خطأ"], a: 0, reason: "عناصر الخطة الناجحة تتطلب هدفاً وزمناً وتقييماً." },
+            { t: "الجهة ذات العلاقة المباشرة بالطلاب وتسهم في إعدادهم تربوياً هي عمادة القبول والتسجيل.", o: ["صح", "خطأ"], a: 1, reason: "عمادة القبول والتسجيل إدارية؛ الشؤون التربوية تتعلق بالكليات أو عمادة شؤون الطلاب." },
+            { t: "طرق تحسين الاتصال اللغوي: الدقة، الوضوح، اختيار المفردات، ضبط الإيقاع.", o: ["صح", "خطأ"], a: 0, reason: "هذه عناصر الفصاحة والبيان." },
+            { t: "طرق بناء العلاقات مع الزملاء: التعاون، تبادل المعلومات، المشاركة، الاحترام.", o: ["صح", "خطأ"], a: 0, reason: "العمل الجماعي يتطلب هذه القيم لينجح." },
+            { t: "طرق تحسين الاتصال عبر العام تتطلب ركناً لغوياً بلغة دقيقة وصحيحة.", o: ["صح", "خطأ"], a: 0, reason: "اللغة السليمة تمنع سوء الفهم." },
+            { t: "طرق الحفظ تشمل: الاسترجاع النشط، المباعدة، الربط القصصي، الخرائط الذهنية.", o: ["صح", "خطأ"], a: 0, reason: "كلها استراتيجيات مثبتة علمياً لتعزيز الذاكرة." },
+            { t: "حدد أرسطو ثلاثة طرق للحفظ: الأدلة، الصفات الشخصية، العاطفة.", o: ["صح", "خطأ"], a: 1, reason: "هذه (الإيثوس والباثوس واللوغوس) هي وسائل الإقناع في الخطابة عند أرسطو، وليست طرق الحفظ." },
+            { t: "لا يجب الإبلاغ عن اختراق البريد الجامعي أو فقدان كلمة المرور.", o: ["صح", "خطأ"], a: 1, reason: "يجب الإبلاغ فوراً لحماية البيانات والخصوصية." },
+            { t: "رسالة جامعة أم القرى: التميز في التعليم والبحث والابتكار.", o: ["صح", "خطأ"], a: 0, reason: "لخدمة المجتمع والاقتصاد المعرفي." },
+            { t: "أهم عناصر البيئة الجامعية: النظام الأكاديمي، العلاقات، الخدمات، البنية التحتية.", o: ["صح", "خطأ"], a: 0, reason: "تشكل هذه العناصر المنظومة الجامعية المتكاملة." },
+            { t: "استراتيجيات التعلم المنظم ذاتياً هي أساليب ينظم بها المتعلم تعلمه.", o: ["صح", "خطأ"], a: 0, reason: "تشمل التخطيط والمراقبة والتقييم." },
+            { t: "أهمية التخطيط الأكاديمي: تنظيم الوقت، تقليل القلق، تحسين التحصيل.", o: ["صح", "خطأ"], a: 0, reason: "التخطيط يقلل العشوائية وبالتالي يقلل التوتر." },
+            { t: "عملية الاتصال هي تبادل معلومات ومشاعر لفهم مشترك.", o: ["صح", "خطأ"], a: 0, reason: "الهدف من الاتصال هو نقل المعنى وخلق فهم متبادل." },
+            { t: "يساعد استخدام لغة الجسد والحركة والصوتية على إيصال الرسالة بشكل فعال.", o: ["صح", "خطأ"], a: 0, reason: "الاتصال غير اللفظي يمثل جزءاً كبيراً من تأثير الرسالة." },
+            { t: "تعتمد الكتابة الأكاديمية على الشخصية التجريبية (الذاتية).", o: ["صح", "خطأ"], a: 1, reason: "الكتابة الأكاديمية تعتمد على الموضوعية والحياد، وليس الآراء الشخصية البحتة." },
+            { t: "يجب أن تبدأ كل فقرة أكاديمية بجملة رئيسية.", o: ["صح", "خطأ"], a: 0, reason: "تسمى (Topic Sentence) وتوضح فكرة الفقرة." },
+            { t: "يقتصر التوثيق العلمي في الكتابة الأكاديمية فقط على صفحة المراجع.", o: ["صح", "خطأ"], a: 1, reason: "التوثيق يجب أن يكون في المتن (داخل النص) وفي قائمة المراجع في النهاية." },
+            { t: "من خصائص الكتابة الأكاديمية: الدقة، الحياد، الترابط، والمنطقية.", o: ["صح", "خطأ"], a: 0, reason: "لأنها كتابة علمية تهدف لإثبات حقائق." },
+            { t: "لا بأس بإعادة استخدام فقرات كتبها الطالب نفسه دون توثيق.", o: ["صح", "خطأ"], a: 1, reason: "يعتبر هذا (سرقة علمية ذاتية) أو Self-plagiarism، يجب الإشارة للعمل السابق." },
+            
+            // Section 2: الملخص (هام جداً) (68-134)
+            { t: "ما هي الخاصية الأهم التي تميز المتعلم الذاتي؟", o: ["سرعة القراءة", "الانضباط الذاتي", "الذكاء الاجتماعي", "كثرة المصادر"], a: 1, reason: "الانضباط الذاتي هو المحرك الذي يضمن الاستمرارية بدون معلم." },
+            { t: "ما الفائدة الأساسية من إتقان مهارات البحث العلمي؟", o: ["حفظ المصادر", "تحصيل درجات عالية", "تنمية التفكير العلمي والقرارات", "سهولة النقل"], a: 2, reason: "الهدف الأسمى هو بناء عقلية ناقدة قادرة على اتخاذ قرارات مبنية على أدلة." },
+            { t: "خطوة أساسية في مرحلة التنفيذ للتخصصات التطبيقية:", o: ["مراجعة الدراسات", "بناء الأداة واختبارها", "توثيق المصادر", "عرض النتائج"], a: 1, reason: "في العلوم التطبيقية، التجربة أو بناء الأداة هو جوهر التنفيذ." },
+            { t: "العامل الأهم عند اختيار موضوع البحث:", o: ["أن يكون جديداً كلياً", "شائعاً جداً", "مناسباً للتخصص وقابلاً للدراسة", "كثير المصادر"], a: 2, reason: "الواقعية والقابلية للتطبيق أهم من الجدة المطلقة أو الشيوع." },
+            { t: "تعريف المصدر الأولي:", o: ["ملخص للأبحاث", "يحتوي على بيانات أصلية", "مقال عام", "كتاب مدرسي"], a: 1, reason: "المصدر الأولي هو الوثيقة الأصلية أو البيانات الخام التي لم يتم تفسيرها بعد." },
+            { t: "تصرف يعد انتهاكاً للملكية الفكرية:", o: ["الاقتباس مع التوثيق", "التلخيص بأسلوبك", "استخدام نتائج دون إذن/توثيق", "ذكر اسم الباحث"], a: 2, reason: "استخدام جهد الآخرين ونسبه للنفس أو عدم ذكر مصدره هو سرقة علمية." },
+            { t: "أي مما يلي يُعد من خصائص 'الهدف الفعال'؟", o: ["أن يكون عاماً وغير محدد بزمن.", "واضح، قابل للقياس، واقعي، ومحدد بزمن.", "أن يكون صعب التحقيق لزيادة التحدي.", "الاعتماد على الآخرين في تنفيذه."], a: 1, reason: "لأن الهدف الفعال يجب أن يتبع معايير SMART ليكون قابلاً للتطبيق." },
+            { t: "ما هي وسائل 'الاتصال اللغوي' الأساسية؟", o: ["لغة الجسد والإيماءات.", "التحدث، الاستماع، القراءة، والكتابة.", "الملابس والمظهر الخارجي.", "المسافة المكانية بين المتحدثين."], a: 1, reason: "الاتصال اللغوي يعتمد على الرموز اللفظية المنطوقة والمكتوبة." },
+            { t: "ما هو المفهوم الصحيح لـ 'أسلوب التواصل'؟", o: ["هو إجبار الآخرين على تقبل وجهة نظرك.", "هو حفظ المعلومات واسترجاعها وقت الحاجة.", "الطريقة التي ينقل فيها الشخص أفكاره ومشاعره للآخرين.", "هو استخدام التقنيات الحديثة في التصوير."], a: 2, reason: "أسلوب التواصل هو الكيفية التي يتم بها تبادل المعاني والأفكار بين الطرفين." },
+            { t: "ما هو مفهوم 'العصف الذهني'؟", o: ["طريقة فردية لحل المشكلات المعقدة.", "أسلوب جماعي لتوليد أكبر عدد من الأفكار بدون نقد.", "عملية نقد الأفكار واستبعاد الضعيف منها فوراً.", "حفظ القوانين والنطريات العلمية."], a: 1, reason: "يعتمد العصف الذهني على إطلاق العنان للأفكار دون قيود أو نقد في المرحلة الأولى." },
+            { t: "'التعلم الذي يعتمد فيه الطالب على نفسه بدون معلم مباشر' هو:", o: ["التعلم التقليدي.", "التفكير الناقد.", "التعلم الذاتي.", "التخطيط الأكاديمي."], a: 2, reason: "هذا هو التعريف الأساسي للتعلم الذاتي حيث يأخذ الطالب زمام المبادرة." },
+            { t: "كيف تُعرف 'مهارات الإنصات'؟", o: ["سماع الأصوات المحيطة دون انتباه.", "القدرة على الاستماع بتركيز وفهم وتحليل الكلام.", "مقاطعة المتحدث لتصحيح أخطائه.", "تدوين كل كلمة تقال دون تفكير."], a: 1, reason: "الإنصات يتجاوز السماع السلبي إلى الفهم والتحليل الواعي." },
+            { t: "من طرق تطوير 'مهارات الإنصات':", o: ["الانشغال بالهاتف أثناء حديث الآخرين.", "عدم طرح أي أسئلة لتوفير الوقت.", "التركيز، عدم المقاطعة، طرح أسئلة، وتدوين ملاحظات.", "التركيز على لغة الجسد فقط وتجاهل الكلام."], a: 2, reason: "الإنصات الفعال يتطلب تفاعلاً ذهنياً وجسدياً مع المتحدث." },
+            { t: "أي مما يلي يُعد من 'طرق الاسترجاع النشط' للمعلومات؟", o: ["إعادة قراءة الكتاب عدة مرات.", "الأسئلة، الاختبارات القصيرة، والتلخيص من الذاكرة.", "تظليل النصوص المهمة بالألوان.", "الاستماع لمحاضرات مسجلة أثناء النوم."], a: 1, reason: "الاسترجاع النشط يعتمد على اختبار الذاكرة واستخراج المعلومات منها بقوة." },
+            { t: "من تقنيات 'الإنصات الفعال' التي تعزز التواصل:", o: ["تجنب النظر إلى المتحدث.", "التواصل البصري، الإيماء بالرأس، وإعادة صياغة الكلام.", "مقاطعة المتحدث لإظهار الفهم.", "السكوت التام دون إعطاء أي رد فعل."], a: 1, reason: "هذه الإشارات تعطي المتحدث ثقة بأن المستمع متفاعل ومهتم." },
+            { t: "'الاختبارات الإلكترونية' تتم بواسطة:", o: ["الأوراق والأقلام التقليدية.", "المقابلات الشخصية فقط.", "المنصات التعليمية والأنظمة الإلكترونية.", "الملاحظة المباشرة في القاعة الدراسية."], a: 2, reason: "تعتمد الاختبارات الإلكترونية كلياً على الوسائط والأنظمة التقنية." },
+            { t: "ما الفرق بين 'التواصل الإيجابي' و'التواصل السلبي'؟", o: ["الإيجابي يكون بالكلمات والسلبي بالإيماءات.", "الإيجابي محترم وبناء يحقق التعاون، والسلبي يسبب سوء فهم أو نزاع.", "لا يوجد فرق بينهما في بيئة العمل.", "الإيجابي هو التواصل اللفظي فقط."], a: 1, reason: "التواصل الإيجابي يهدف للبناء بينما السلبي يهدم العلاقات والتعاون." },
+            { t: "من طرق تنمية 'مهارات الاتصال':", o: ["الانعزال عن الناس.", "الاعتماد على الموهبة فقط دون تعلم.", "التدريب، القراءة، الممارسة، والاستماع الجيد.", "التحدث أكثر من الاستماع."], a: 2, reason: "مهارات الاتصال مكتسبة ويمكن تطويرها بالممارسة المستمرة." },
+            { t: "ماذا تعني 'القراءة النشطة'؟", o: ["القراءة السريعة جداً للمحتوى.", "قراءة مع فهم وتحليل وتدوين ملاحظات.", "قراءة العناوين الرئيسية فقط.", "تحويل النص المكتوب إلى مسموع."], a: 1, reason: "القراءة النشطة تتطلب تفاعلاً عقلياً نقدياً مع النص المكتوب." },
+            { t: "ما هو تعريف 'التفكير الإبداعي'؟", o: ["تكرار الحلول السابقة للمشكلات.", "إنتاج أفكار جديدة وغير تقليدية.", "الالتزام التام بالقواعد والأنظمة دون تغيير.", "نقد أفكار الآخرين وإظهار عيوبها."], a: 1, reason: "الإبداع يعني الإتيان بشيء أصيل ومبتكر خارج عن المألوف." },
+            { t: "من أبرز 'تحديات التعلم المستمر':", o: ["سهولة الوصول للمعلومات.", "ضيق الوقت، ضعف الدافعية، وكثرة المعلومات.", "توفر المعلمين في كل مكان.", "رغبة الطالب في التطور."], a: 1, reason: "هذه العوامل تمثل عوائق تتطلب تنظيماً وجهداً للتغلب عليها." },
+            { t: "ما هي أدوات الإقناع الثلاثة عند 'أرسطو'؟", o: ["السرعة، القوة، الذكاء.", "الكتابة، التحدث، القراءة.", "المنطق، العاطفة، والمصداقية.", "الصوت، الصورة، الحركة."], a: 2, reason: "تعرف بـ (Logos, Pathos, Ethos) وهي أساسيات الإقناع الكلاسيكي." },
+            { t: "'التواصل الذي يحدث دون استخدام كلمات' يُعرف بـ:", o: ["اتصال لفظي.", "اتصال غير لفظي (مثل الإيماءات وتعبيرات الوجه).", "اتصال كتابي.", "اتصال تقني."], a: 1, reason: "الاتصال غير اللفظي يشمل كل لغات الجسد والتعابير." },
+            { t: "من 'قواعد العصف الذهني' الأساسية:", o: ["نقد الأفكار الضعيفة فوراً.", "التركيز على جودة الفكرة قبل طرحها.", "منع النقد، الحرية في طرح الأفكار، والكمية قبل الجودة.", "طرح فكرة واحدة فقط لكل شخص."], a: 2, reason: "تأجيل النقد يسمح بتدفق الأفكار وزيادة احتمالية الوصول لحلول إبداعية." },
+            { t: "ما هي خطوات 'التفكير الإبداعي' بالترتيب؟", o: ["تحديد المشكلة، حلها، تقييمها.", "الإعداد، الاحتضان، الإلهام، والتحقق.", "القراءة، الكتابة، التلخيص، الحفظ.", "المنطق، العاطفة، المصداقية، النجاح."], a: 1, reason: "هذا التسلسل يصف دورة نمو الفكرة الإبداعية في العقل." },
+            { t: "ما هي مهارات 'التفكير التحليلي'؟", o: ["السرعة، الدقة، القوة.", "التفسير، المقارنة، الاستنتاج، والتقييم.", "الابتكار، الخيال، العاطفة.", "الحفظ، التكرار، النقل."], a: 1, reason: "التحليل يعني تفكيك المعلومة وفحص علاقاتها ومقارنتها." },
+            { t: "ما هي خطوات 'حل المشكلات'؟", o: ["تجاهل المشكلة حتى تنتهي.", "تحديد المشكلة، جمع معلومات، اقتراح حلول، واختيار الأنسب.", "لوم الآخرين على وقوع المشكلة.", "القفز مباشرة لاختيار أول حل يخطر على البال."], a: 1, reason: "حل المشكلات عملية منهجية تبدأ بالتشخيص وتنتهي بالاختيار." },
+            { t: "'اختصار المحتوى مع الحافظ على المعنى' هو تعريف لـ:", o: ["التفكير الناقد.", "التلخيص.", "القراءة المسحية.", "الاسترجاع النشط."], a: 1, reason: "التلخيص يهدف للوصول لجوهر النص دون إخلال بمعناه." },
+            { t: "من إيجابيات 'التلخيص' الجيد أنه:", o: ["يجعل النص أطول وأكثر تعقيداً.", "يوفر الوقت ويسهل الفهم.", "يغني عن قراءة المصدر الأصلي نهائياً.", "يركز على التفاصيل الجانبية."], a: 1, reason: "التلخيص يسهل عملية المراجعة والاستيعاب السريع." },
+            { t: "في نظرية 'القبعات الست'، ما هي مهمة 'القبعة السوداء'؟", o: ["التركيز على الإيجابيات.", "توليد أفكار إبداعية.", "التركيز على السلبيات والمخاطر.", "جمع المعلومات والبيانات."], a: 2, reason: "القبعة السوداء هي قبعة الحذر والبحث عن العيوب والمخاطر المحتملة." },
+            { t: "القبعة التي ترمز إلى 'التنظيم والتحكم في عملية التفكير' هي:", o: ["القبعة الحمراء.", "القبعة الصفراء.", "القبعة الخضراء.", "القبعة الزرقاء."], a: 3, reason: "القبعة الزرقاء هي قبعة المايسترو التي تدير عملية التفكير وتحدد الأولويات." },
+            { t: "ما هو تعريف 'التفكير الناقد'؟", o: ["قبول كل المعلومات كما هي.", "تحليل المعلومات وتقييمها بشكل منطقي.", "معارضة آراء الآخرين دائماً.", "التفكير في المشاعر فقط."], a: 1, reason: "التفكير الناقد هو فحص الأدلة وعدم التسليم بالمعلومات دون تمحيص." },
+            { t: "ما هي فائدة 'التغذية الراجعة'؟", o: ["إحباط الشخص وإظهار عيوبه.", "تحسين الأداء وتصحيح الأخطاء.", "زيادة كمية المعلومات.", "تغيير الأهداف المتفق عليها."], a: 1, reason: "التغذية الراجعة تزود الشخص بمعلومات حول أدائه لتطويره مستقبلاً." },
+            { t: "من 'خصائص الطالب الناقد' أنه:", o: ["يصدق كل ما يقرأه بسرعة.", "فضولي، موضوعي، محلل، ومتفتح.", "متمسك برأيه ولا يقبل النقاش.", "يميل إلى التفكير العاطفي فقط."], a: 1, reason: "الطالب الناقد يمتلك عقلية منفتحة تبحث دائماً عن المنطق والأدلة." },
+            { t: "ماذا تعني 'القراءة المكثفة'؟", o: ["قراءة العناوين فقط.", "البحث عن معلومة محددة بسرعة.", "قراءة عميقة للتفاصيل وفهم دقيق.", "القراءة من أجل الترفيه."], a: 2, reason: "القراءة المكثفة تستهدف استخراج أقصى قدر من المعلومات من النص." },
+            { t: "الفرق بين 'القراءة السريعة' و'القراءة المسحية' هو:", o: ["لا يوجد فرق بينهما.", "السريعة للتفاصيل، والمسحية للفكرة العامة.", "السريعة لأخذ فكرة عامة، والمسحية للبحث عن معلومة محددة.", "السريعة تكون للكتب، والمسحية للمجلات."], a: 2, reason: "المسحية (Scanning) تكون بحثاً عن هدف محدد بينما السريعة (Skimming) تكون للاطلاع العام." },
+            { t: "ما هي مزايا 'التعلم الذاتي'؟", o: ["تقليل الجهد المبذول من الطالب.", "الاعتماد الكلي على المعلم.", "الاستقلالية، المرونة، وتنمية المسؤولية.", "الحصول على درجات عالية دون دراسة."], a: 2, reason: "التعلم الذاتي يبني شخصية الطالب ويجعله متحكماً في وقته وجهده." },
+            { t: "'دمج المشاعر مع الإبداع في التفكير' يُعرف بـ:", o: ["التفكير المنطقي.", "التفكير العاطفي الإبداعي.", "التفكير الناقد.", "التفكير التحليلي."], a: 1, reason: "يجمع هذا النمط بين الانفعالات الإنسانية والقدرات الابتكارية." },
+            { t: "من 'سمات المفكر الناقد' الأساسية:", o: ["التحيز والسرعة في الحكم.", "الدقة، الموضوعية، والمنطق.", "الاعتماد على آراء الأصدقاء.", "تجاهل الأدلة والبراهين."], a: 1, reason: "الموضوعية والمنطق هما الركنان الأساسيان للتفكير الناقد الصحيح." },
+            { t: "ما هو مفهوم 'التخطيط الأكاديمي'؟", o: ["حضور المحاضرات فقط.", "شراء الكتب الدراسية.", "تنظيم الدراسة لتحقيق الأهداف.", "النجاح في الاختبارات النهائية."], a: 2, reason: "التخطيط يعني وضع استراتيجية منظمة للوقت والمواد الدراسية." },
+            { t: "كيف تُستخدم تقنية 'بومودورو' (Pomodoro)؟", o: ["الدراسة لمدة ساعتين متواصلتين.", "25 دقيقة دراسة يعقبها 5 دقائق راحة.", "الدراسة ليلاً فقط.", "تقسيم المادة إلى فصول طويلة."], a: 1, reason: "تساعد هذه التقنية على زيادة التركيز وتجنب الإجهاد الذهني." },
+            { t: "'الأمانة العلمية وعدم الغش أو السرقة' تعني:", o: ["الموضوعية.", "النزاهة الأكاديمية.", "الملكية الفكرية.", "التفكير الناقد."], a: 1, reason: "النزاهة الأكاديمية هي الالتزام بالقيم الأخلاقية في البيئة التعليمية." },
+            { t: "من أبرز 'خصائص البحث العلمي':", o: ["السرعة في الإنجاز.", "الاعتماد على الرأي الشخصي.", "الموضوعية، الدقة، والتوثيق.", "كثرة عدد الصفحات."], a: 2, reason: "البحث العلمي يستند إلى حقائق موثقة ومنهجية واضحة." },
+            { t: "ما هو تعريف 'الموضوعية' في البحث؟", o: ["التركيز على موضوع واحد فقط.", "الحياد وعدم التحيز.", "كتابة وجهة نظر الباحث الشخصية.", "استخدام اللغة العربية الفصحى."], a: 1, reason: "الموضوعية تقتضي عرض النتائج كما هي دون تأثر بميول الباحث." },
+            { t: "تُصنف مصادر المعلومات إلى:", o: ["سهلة وصعبة.", "قديمة وجديدة.", "أولية (أصلية) وثانوية (محللة).", "ورقية وإلكترونية فقط."], a: 2, reason: "المصادر الأولية هي الخام، بينما الثانوية تعتمد على تفسير الأولية." },
+            { t: "ما هي عناصر 'الاتصال الكتابي'؟", o: ["القلم، الورقة، الحبر.", "مرسل، رسالة، وسيلة، ومستقبل.", "المقدمة، العرض، الخاتمة.", "الاسم، التاريخ، العنوان."], a: 1, reason: "هذه هي الأركان الأربعة التي تقوم عليها أي عملية تواصل." },
+            { t: "من أمثلة 'محركات البحث العلمي':", o: ["YouTube و Instagram.", "Google Scholar و PubMed.", "WhatsApp و Telegram.", "Amazon و eBay."], a: 1, reason: "هذه المحركات متخصصة في أرشفة الأبحاث والمجلات العلمية المحكمة." },
+            { t: "أي من التصرفات التالية يُعد 'انتهاكاً للملكية الفكرية'؟", o: ["تلخيص الكتاب بأسلوبك الخاص.", "النسخ، السرقة العلمية، والانتحال.", "ذكر اسم المؤلف عند الاقتباس.", "شراء الكتب الأصلية."], a: 1, reason: "سرقة مجهود الآخرين ونسبه للنفس يعد مخالفة صريحة للقوانين والأخلاق." },
+            { t: "'الحقوق التي تحمي إنتاج العقل' هي تعريف لـ:", o: ["النزاهة الأكاديمية.", "الملكية الفكرية.", "البحث العلمي.", "براءة الاختراع فقط."], a: 1, reason: "الملكية الفكرية تشمل براءات الاختراع، حقوق المؤلف، والعلامات التجارية." },
+            { t: "من 'أخطاء الكتابة الأكاديمية' الشائعة:", o: ["التوثيق الدقيق للمراجع.", "ضعف التوثيق، اللغة الركيكة، والنسخ.", "استخدام المصطلحات العلمية.", "مراجعة النص لغوياً."], a: 1, reason: "الكتابة الأكاديمية تتطلب رصانة لغوية ودقة عالية في الإسناد." },
+            { t: "'التزوير، الانتحال، والتلاعب بالنتائج' تعتبر من:", o: ["مهارات البحث العلمي.", "مخالفات البحث العلمي.", "طرق جمع البيانات.", "أخلاقيات النشر."], a: 1, reason: "هذه السلوكيات تضرب مصداقية البحث العلمي في مقتل وتعتبر مخالفة نظامية." },
+            { t: "ما هي تطبيقات 'إدارة المراجع' المذكورة في الملف؟", o: ["Excel و Word.", "Mendeley و Zotero.", "Photoshop و Illustrator.", "Dropbox و Google Drive."], a: 1, reason: "هذه البرامج مصممة لمساعدة الباحثين على تنظيم المصادر وتوثيقها آلياً." },
+            { t: "'الأدلة التجريبية' في العلم هي معلومات مأخوذة من:", o: ["الكتب التاريخية القديمة.", "التجربة والملاحظة العملية.", "تخيلات الباحث.", "آراء الناس في الشارع."], a: 1, reason: "العلم التجريبي يعتمد على ما يمكن قياسه وملاحظته في الواقع." },
+            { t: "ماذا يعني مصطلح 'تراكم المعرفة'؟", o: ["نسيان المعلومات القديمة.", "تطور العلم بالبناء على أبحاث سابقة.", "جمع الكتب في المكتبة.", "حفظ القوانين العلمية."], a: 1, reason: "الباحثون يبدؤون من حيث انتهى الآخرون لضمان استمرار تطور العلم." },
+            { t: "'المستودعات الرقمية' هي:", o: ["أجهزة لتخزين الملفات الشخصية.", "قواعد تحفظ الأبحاث إلكترونياً.", "برامج لحماية الحواسيب من الفيروسات.", "مواقع لبيع المنتجات الرقمية."], a: 1, reason: "المستودعات الرقمية الجامعية تحفظ الإنتاج العلمي للمؤسسة بشكل متاح." },
+            { t: "أي مما يلي يُعد من 'أوعية المعلومات التقليدية'؟", o: ["المواقع الإلكترونية.", "الكتب، الرسائل العلمية، والمجلات الورقية.", "مقاطع الفيديو التعليمية.", "التدوينات الرقمية."], a: 1, reason: "الأوعية التقليدية هي المصادر المطبوعة التي سبقت العصر الرقمي." },
+            { t: "ما هي 'القراءة الاستنتاجية'؟", o: ["البحث عن معلومة محددة بسرعة.", "أخذ فكرة عامة عن النص.", "قراءة تهدف إلى استنباط المعنى.", "قراءة الفهارس فقط."], a: 2, reason: "الاستنتاج يتطلب قراءة ما بين السطور لفهم المقاصد غير المباشرة." },
+            { t: "ما هي وظيفة 'الأدلة التجريبية'؟", o: ["تقديم معلومات تاريخية قديمة.", "تقديم معلومات مأخوذة من التجربة والملاحظة العملية.", "تلخيص الكتب الدراسية.", "توضيح المشاعر تجاه المشكلة."], a: 1, reason: "الأدلة التجريبية هي حجر الزاوية في إثبات الفرضيات العلمية." },
+            { t: "في نظرية 'القبعات الست'، القبعة التي تهتم بجمع 'المعلومات والبيانات' هي:", o: ["القبعة الصفراء.", "القبعة البيضاء.", "القبعة السوداء.", "القبعة الزرقاء."], a: 1, reason: "القبعة البيضاء ترمز للنقاء والموضوعية والتركيز على الأرقام والحقائق فقط." },
+            { t: "القبعة التي ترمز إلى 'الإيجابيات والفوائد' في التفكير هي:", o: ["القبعة الخضراء.", "القبعة الحمراء.", "القبعة الصفراء.", "القبعة البيضاء."], a: 2, reason: "القبعة الصفراء كأشعة الشمس، تبحث عن الفرص والجوانب المشرقة." },
+            { t: "ما هي المنتجات التي تخضع لحماية 'الملكية الفكرية'؟", o: ["الأفكار العابرة غير المكتوبة.", "الاختراعات، المؤلفات، البرمجيات، والعلامات التجارية.", "السلع الاستهلاكية الغذائية.", "الأخبار المتداولة في المجالس."], a: 1, reason: "تُحمي الملكية الفكرية الإنتاج الذهني الذي تم تجسيده في شكل مادي أو رقمي." },
+            { t: "ما المقصود بـ 'الأدلة التاريخية' في البحث العلمي؟", o: ["المعلومات المأخوذة من التجارب المعملية.", "معلومات عن الماضي مأخوذة من كتب أو وثائق أو آثار.", "التوقعات المستقبلية المبنية على أرقام.", "استطلاعات الرأي الحالية."], a: 1, reason: "تعتمد الأبحاث التاريخية على الوثائق والمخلفات المادية للماضي." },
+            { t: "تُعرف 'المعلومات التقليدية' بأنها:", o: ["البيانات المخزنة في السحابة الإلكترونية.", "المعرفة التي تخزن بأساليب قديمة قبل ظهور التكنولوجيا الرقمية.", "المعلومات غير الموثقة في الكتب.", "البرامج الحاسوبية القديمة."], a: 1, reason: "تشمل كل ما كان متاحاً في المكتبات قبل الثورة التقنية." },
+            { t: "أي مما يلي يُعد من 'مخالفات البحث العلمي' الجسيمة؟", o: ["ذكر المصادر في نهاية البحث.", "التزوير، الانتحال، والتلاعب بالنتائج.", "نقد أبحاث الآخرين بموضوعية.", "العمل ضمن فريق بحثي."], a: 1, reason: "هذه المخالفات تخل بأخلاقيات المهنة وتؤدي لنتائج علمية مضللة." },
+            { t: "ما هي مواصفات 'الملخص الجيد'؟", o: ["أن يكون طويلاً ويشمل كل التفاصيل الجانبية.", "مختصر، واضح، ويعبر عن الفكرة الأساسية.", "أن يحتوي على آراء شخصية للباحث.", "أن يكون بلغة معقدة جداً."], a: 1, reason: "الملخص يهدف لإعطاء القارئ لمحة شاملة وسريعة دون إطالة." },
+            { t: "مما تتكون 'البيئة الجامعية' بشكل أساسي؟", o: ["المباني والقاعات الدراسية فقط.", "الكوادر الإدارية والأكاديمية فقط.", "مكونات مادية (مباني وتجهيزات) ومكونات بشرية واجتماعية.", "الأنشطة الطلابية والفعاليات الرياضية فقط."], a: 2, reason: "البيئة الجامعية نظام متكامل يجمع بين المكان والإنسان." },
+            { t: "ما هو الإجراء الأول عند تعرض 'البريد الإلكتروني الجامعي' للاختراق؟", o: ["إغلاق الحساب بشكل نهائي.", "تغيير كلمة المرور وإبلاغ عمادة تقنية المعلومات.", "الانتظار حتى تقوم الجامعة باستعادته تلقائياً.", "استخدام بريد إلكتروني شخصي بدلاً منه."], a: 1, reason: "السرعة في تغيير كلمة المرور والتواصل مع الدعم الفني يقلل من الأضرار." },
+            { t: "ما هي الجهة المسؤولة مباشرة عن 'رعاية شؤون الطلاب' بالجامعة؟", o: ["عمادة القبول والتسجيل.", "عمادة تقنية المعلومات.", "عمادة شؤون الطلاب.", "إدارة الأمن الجامعي."], a: 2, reason: "هذه العمادة مخصصة للخدمات الطلابية والأنشطة والرعاية." },
+            { t: "ما هي الخدمة الأساسية التي يقدمها 'مكتب الخريجين'؟", o: ["إصدار السجلات الأكاديمية للطلاب.", "التوجيه المهني وربط الخريجين بسوق العمل.", "تسجيل الجداول الدراسية للفصول النهائية.", "الإشراف على حفلات التخرج السنوية فقط."], a: 1, reason: "يهدف المكتب لمساعدة الخريج على الانتقال من الحياة الجامعية إلى المهنية." },
+            { t: "كيف يساهم الطالب في 'تحسين البيئة الجامعية'؟", o: ["بالالتزام بالتحصيل الدراسي الفردي فقط.", "بالمشاركة الفعالة في الأنشطة والمحافظة على الممتلكات.", "بالتواصل المستمر مع أعضاء هيئة التدريس.", "بحضور المحاضرات والالتزام بالزي الرسمي."], a: 1, reason: "المحافظة على الممتلكات والمشاركة المجتمعية تعزز جودة البيئة التعليمية." },
+            { t: "تشتمل 'مصادر الدعم الجامعي' المقدمة للطالب على:", o: ["الدعم المالي والمكافآت فقط.", "الدعم الأكاديمي والتعليمي فقط.", "الدعم المالي، الأكاديمي، والنفسي والاجتماعي.", "توفير السكن والمواصلات فقط."], a: 2, reason: "الجامعة توفر منظومة دعم شاملة لضمان نجاح الطالب في كافة الجوانب." },
+            { t: "ما هو الجوهر الأساسي لـ 'مهارات التفكير الأخلاقي'؟", o: ["البحث عن طرق مختصرة للنجاح الدراسي.", "تحمل المسؤولية والتمييز بين الصواب والخطأ.", "اتباع آراء الأغلبية في اتخاذ القرارات.", "الالتزام بالقوانين خوفاً من العقوبة فقط."], a: 1, reason: "الأخلاق تدور حول القيم الذاتية والقدرة على اتخاذ قرارات مسؤولة." },
+            { t: "ما هي المعايير الأساسية لـ 'أنظمة المعلومات' الجيدة؟", o: ["التعقيد البرمجي والحجم الكبير للبيانات.", "الدقة، السرية، التوقيت، والشمول.", "التكلفة العالية وسرعة الأجهزة المستخدمة.", "القدرة على تخزين الصور ومقاطع الفيديو."], a: 1, reason: "هذه المعايير تضمن أن تكون المعلومة مفيدة وآمنة لصناع القرار." }
+        ];
+
+        // Quiz functionality
+        function resetQuiz() {
+            const radioButtons = document.querySelectorAll('input[type="radio"]');
+            radioButtons.forEach(radio => radio.checked = false);
+
+            const answerBoxes = document.querySelectorAll('.answer-box');
+            answerBoxes.forEach(box => {
+                box.style.display = 'none';
+                box.classList.remove('correct', 'incorrect');
+            });
+
+            updateProgress();
+        }
+
+        function showAllAnswers() {
+            const answerBoxes = document.querySelectorAll('.answer-box');
+            answerBoxes.forEach(box => {
+                const correctAnswer = box.dataset.correctAnswer;
+                const explanation = box.dataset.explanation || '';
+                
+                box.innerHTML = `الإجابة الصحيحة: ${correctAnswer}<br><div class="explanation-container"><div class="explanation-content" style="display:block;">${explanation}</div></div>`;
+                box.style.display = 'block';
+                box.classList.add('correct');
+            });
+        }
+
+        function hideAllAnswers() {
+            const answerBoxes = document.querySelectorAll('.answer-box');
+            answerBoxes.forEach(box => {
+                box.style.display = 'none';
+                box.classList.remove('correct', 'incorrect');
+            });
+        }
+
+        function updateProgress() {
+            const radioButtons = document.querySelectorAll('input[type="radio"]:checked');
+            const answeredCount = radioButtons.length;
+            const progressPercent = Math.round((answeredCount / questionsData.length) * 100);
+            
+            document.getElementById('answered-count').textContent = answeredCount;
+            document.getElementById('quiz-progress').style.width = `${progressPercent}%`;
+        }
+
+        // Theme toggle
+        function toggleTheme() {
+            const body = document.body;
+            const themeToggle = document.getElementById('themeToggle');
+            
+            if(body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                themeToggle.innerHTML = '<span class="btn-icon">🌙</span> الوضع الليلي';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<span class="btn-icon">☀️</span> الوضع النهاري';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Render questions
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            // Section 1
+            for (let i = 0; i < 67; i++) {
+                if (!questionsData[i]) break;
+                const q = questionsData[i];
+                const questionDiv = createQuestionElement(i, q);
+                container.appendChild(questionDiv);
+            }
+
+            // Section 2 Header
+            const section2Header = document.createElement('div');
+            section2Header.className = 'section-header section-2';
+            section2Header.textContent = 'القسم الثاني: الملخص (هام جداً)';
+            container.appendChild(section2Header);
+
+            // Section 2
+            for (let i = 67; i < questionsData.length; i++) {
+                const q = questionsData[i];
+                const questionDiv = createQuestionElement(i, q);
+                container.appendChild(questionDiv);
+            }
+
+            // Attach event listeners
+            attachRadioListeners();
+        }
+
+        function createQuestionElement(index, q) {
+            const div = document.createElement('div');
+            div.className = 'question';
+
+            const questionNumber = index + 1;
+            
+            let optionsHtml = '';
+            const optionLetters = ['أ', 'ب', 'ج', 'د'];
+            
+            q.o.forEach((option, optIndex) => {
+                optionsHtml += `
+                    <label>
+                        <input type="radio" name="q${index}" value="${optionLetters[optIndex]}">
+                        <span>${optionLetters[optIndex]}) ${option}</span>
+                    </label>
+                `;
+            });
+
+            const correctLetter = optionLetters[q.a];
+            
+            div.innerHTML = `
+                <div class="question-number">سؤال ${questionNumber}</div>
+                <h3>${q.t}</h3>
+                <div class="options">${optionsHtml}</div>
+                <div class="answer-box" id="answer${index}" data-correct-answer="${correctLetter}" data-explanation="${q.reason}">
+                    الإجابة الصحيحة: ${correctLetter}<br><br>
+                    <em>${q.reason}</em>
+                </div>
+            `;
+
+            return div;
+        }
+
+        function attachRadioListeners() {
+            const radioButtons = document.querySelectorAll('input[type="radio"]');
+            radioButtons.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    const questionNumber = e.target.name.substring(1);
+                    const answerBox = document.getElementById(`answer${questionNumber}`);
+                    const questionContainer = e.target.closest('.question');
+                    
+                    const correctAnswer = answerBox.getAttribute('data-correct-answer');
+                    const userAnswer = e.target.value;
+                    const explanation = answerBox.getAttribute('data-explanation');
+
+                    questionContainer.classList.remove('answered-correct', 'answered-incorrect');
+                    
+                    let resultHtml = '';
+
+                    if (userAnswer === correctAnswer) {
+                        resultHtml = `✅ إجابة صحيحة!`;
+                        answerBox.classList.add('correct');
+                        answerBox.classList.remove('incorrect');
+                        questionContainer.classList.add('answered-correct');
+                        
+                        answerBox.innerHTML = `
+                            ${resultHtml}
+                            <div class="explanation-container">
+                                <button class="btn-explanation" onclick="this.parentElement.querySelector('.explanation-content').style.display='block'; this.style.display='none';">
+                                    <span style="font-size:1.1em">💡</span> عرض التوضيح
+                                </button>
+                                <div class="explanation-content" style="display:none;">
+                                    ${explanation}
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        resultHtml = `❌ إجابة خاطئة.`;
+                        answerBox.classList.add('incorrect');
+                        answerBox.classList.remove('correct');
+                        questionContainer.classList.add('answered-incorrect');
+                        
+                        answerBox.innerHTML = `
+                            ${resultHtml}
+                            <button class="btn-show-correct" onclick="this.nextElementSibling.style.display='block'; this.style.display='none';">
+                                عرض الإجابة الصحيحة
+                            </button>
+                            <div class="reveal-content" style="display:none; margin-top:10px;">
+                                <div style="margin-bottom:10px; font-weight:bold;">الإجابة الصحيحة: ${correctAnswer}</div>
+                                <div class="explanation-content" style="display:block;">
+                                    ${explanation}
+                                </div>
+                            </div>
+                        `;
+                    }
+                    
+                    answerBox.style.display = 'block';
+                    updateProgress();
+                });
+            });
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const themeToggle = document.getElementById('themeToggle');
+            
+            if(savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<span class="btn-icon">☀️</span> الوضع النهاري';
+            }
+            
+            renderQuestions();
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
